@@ -1,0 +1,8 @@
+.pt
+.zip
+data/imagenet
+data/iwildcam_v2.0
+expt_logs/
+__pycache__
+src/gen_prototypes/imagenet
+src/gen_prototypes/iwildcam

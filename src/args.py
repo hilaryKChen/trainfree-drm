@@ -21,6 +21,27 @@ def parse_arguments():
         " Note that same model used for all datasets, so much have same classnames"
         "for zero shot.",
     )
+    ###
+    parser.add_argument(
+        "--eval-dataset",
+        default=None,
+        help=
+        "Dataset for generating prototypes.",
+    )
+    ###
+    parser.add_argument(
+        "--output-list",
+        default=None,
+        help=
+        "Path of the json list of prototype images.",
+    )
+    ###
+    parser.add_argument(
+        "--output-images",
+        default=None,
+        help=
+        "Directory of prototype images.",
+    )
     parser.add_argument(
         "--train-dataset",
         default=None,

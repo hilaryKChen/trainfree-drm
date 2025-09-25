@@ -83,6 +83,15 @@ def get_logits(inputs, classifier, classification_head):
     feats = classifier(inputs)
     return classification_head(feats)
 
+def get_logits_cosine(inputs, classifier, classification_head):
+    assert callable(classifier)
+    if hasattr(classifier, 'to'):
+        classifier = classifier.to(inputs.device)
+        classification_head = classification_head.to(inputs.device)
+    feats = classifier(inputs)
+    feats = feats / feats.norm(dim=-1, keepdim=True)
+    return classification_head(feats)
+
 
 def get_feats(inputs, classifier):
     assert callable(classifier)

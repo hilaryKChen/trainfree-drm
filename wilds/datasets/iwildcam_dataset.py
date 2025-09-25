@@ -221,8 +221,8 @@ class IWildCamDataset(WILDSDataset):
         img = Image.open(img_path)
 
         # change 0426
-        #return img,img_path
-        return img
+        return img,img_path
+        # return img
 
     def get_bbox(self, idx):
         """

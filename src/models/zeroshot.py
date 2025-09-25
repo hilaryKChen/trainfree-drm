@@ -46,6 +46,7 @@ def get_zeroshot_classifier(args, clip_model):
             texts_llm = clip.tokenize(texts_llm).to(device)  # tokenize
             embeddings_llm = clip_model.encode_text(
                 texts_llm)  # embed with text encoder
+            # print("text embedding shape: ", embeddings_llm.shape)
             embeddings_llm /= embeddings_llm.norm(dim=-1, keepdim=True)
             embeddings_llm = embeddings_llm.mean(dim=0, keepdim=True)
             embeddings_llm /= embeddings_llm.norm()

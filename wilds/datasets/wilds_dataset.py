@@ -30,15 +30,15 @@ class WILDSDataset:
         # Any transformations are handled by the WILDSSubset
         # since different subsets (e.g., train vs test) might have different transforms
         # change 0426
-        x = self.get_input(idx)
-        #x, img_path = self.get_input(idx)
+        # x = self.get_input(idx)
+        x, img_path = self.get_input(idx)
 
         y = self.y_array[idx]
         metadata = self.metadata_array[idx]
 
         # change 0426
-        return x, y, metadata#,sfs
-        #return x,y,metadata,img_path
+        # return x, y, metadata#,sfs
+        return x,y,metadata,img_path
 
     def get_input(self, idx):
         """
@@ -493,7 +493,7 @@ class WILDSSubset(WILDSDataset):
         inherited_attrs = ['_dataset_name', '_data_dir', '_collate',
                            '_split_scheme', '_split_dict', '_split_names',
                            '_y_size', '_n_classes',
-                           '_metadata_fields', '_metadata_map']
+                           '_metadata_fields', '_metadatda_map']
         for attr_name in inherited_attrs:
             if hasattr(dataset, attr_name):
                 setattr(self, attr_name, getattr(dataset, attr_name))
@@ -502,16 +502,16 @@ class WILDSSubset(WILDSDataset):
 
     def __getitem__(self, idx):
         # change 0426
-        x, y, metadata = self.dataset[self.indices[idx]]
-        #x, y, metadata, img_path  = self.dataset[self.indices[idx]]
+        # x, y, metadata = self.dataset[self.indices[idx]]
+        x, y, metadata, img_path  = self.dataset[self.indices[idx]]
         if self.transform is not None:
             if self.do_transform_y:
                 x, y = self.transform(x, y)
             else:
                 x = self.transform(x)
         # change 0426
-        return x, y, metadata#,sfs
-        #return x, y, metadata, img_path
+        # return x, y, metadata#,sfs
+        return x, y, metadata, img_path
 
     def __len__(self):
         return len(self.indices)
